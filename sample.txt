@@ -1,0 +1,63 @@
+import math
+
+def scientific_calculator():
+    print("Scientific Calculator")
+    print("Available operations:")
+    print("+, -, *, /, ^ (power), sqrt, log, sin, cos, tan, exp")
+    print("Type 'exit' to quit")
+
+    while True:
+        operation = input("\nEnter operation: ").strip().lower()
+        if operation == "exit":
+            print("Exiting calculator...")
+            break
+
+        try:
+            if operation in ["+", "-", "*", "/", "^"]:
+                x = float(input("Enter first number: "))
+                y = float(input("Enter second number: "))
+                if operation == "+":
+                    print("Result:", x + y)
+                elif operation == "-":
+                    print("Result:", x - y)
+                elif operation == "*":
+                    print("Result:", x * y)
+                elif operation == "/":
+                    print("Result:", x / y)
+                elif operation == "^":
+                    print("Result:", math.pow(x, y))
+
+            elif operation == "sqrt":
+                x = float(input("Enter number: "))
+                print("Result:", math.sqrt(x))
+
+            elif operation == "log":
+                x = float(input("Enter number: "))
+                print("Result:", math.log(x))
+
+            elif operation == "sin":
+                x = float(input("Enter angle in degrees: "))
+                print("Result:", math.sin(math.radians(x)))
+
+            elif operation == "cos":
+                x = float(input("Enter angle in degrees: "))
+                print("Result:", math.cos(math.radians(x)))
+
+            elif operation == "tan":
+                x = float(input("Enter angle in degrees: "))
+                print("Result:", math.tan(math.radians(x)))
+
+            elif operation == "exp":
+                x = float(input("Enter number: "))
+                print("Result:", math.exp(x))
+
+            else:
+                print("Invalid operation. Try again.")
+
+        except Exception as e:
+            print("Error:", e)
+
+if __name__ == "__main__":
+    scientific_calculator()
+
+
